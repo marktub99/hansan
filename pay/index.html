@@ -815,7 +815,11 @@
       const todayStr = ymd(new Date());
       const first = daysData.find(x => !x.hidden) || daysData[0];
       const startMonth = first.month;
-      html += `<div class="month-divider divider-prev">📅 ${startMonth}월 근무 시작 (${first.day}일~)</div>`;
+      const lastDay = daysData[daysData.length - 1].day;
+      const oneMonth = (first.month === targetMonth);   // 첫 정산처럼 기간이 한 달 안에 있으면 띠 하나만
+      html += oneMonth
+        ? `<div class="month-divider divider-curr">📅 ${startMonth}월 근무 (${first.day}일~${lastDay}일)</div>`
+        : `<div class="month-divider divider-prev">📅 ${startMonth}월 근무 시작 (${first.day}일~)</div>`;
 
       // 일요일 기준 오프셋 (일=0, 월=1, ... 토=6)
       const firstCol = first.dow;
@@ -823,7 +827,7 @@
         html += '<div class="cal-cell-empty"></div>';
       }
 
-      let hasRenderedSecondDivider = false;
+      let hasRenderedSecondDivider = oneMonth;
       let currentCol = firstCol;
       let memoHtml = '';
 
@@ -932,6 +936,7 @@
       let adjustList = [];
 
       daysData.forEach(item => {
+        if (item.hidden) return;   // 새 이모님 시작 전 날짜는 명세에서 뺀다
         if (item.isWork) {
           if (item.isWeekend) {
             adjustList.push(`• ${item.month}/${item.day}(${item.dowName}): ${item.hours}시간 (주말 특근)`);

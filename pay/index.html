@@ -364,6 +364,42 @@
       background: #fee2e2;
       border-radius: 12px;
     }
+
+    /* ---- PC(넓은 화면): 왼쪽에 금액·버튼, 오른쪽에 큰 달력 ---- */
+    @media (min-width: 900px) {
+      body { background-color: #e2e8f0; }
+      .container { max-width: 1360px; margin: 0 auto; padding: 20px 24px 50px !important; }
+      h1 { font-size: 2rem; margin-bottom: 14px; }
+      #mainArea { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 22px; align-items: start; }
+      .side { position: sticky; top: 16px; }
+      .status-area { justify-content: space-between; }
+      .top-btn, .save-badge { font-size: 0.9rem !important; padding: 9px 12px !important; }
+      .period-selector { gap: 8px; padding-left: 10px !important; padding-right: 10px !important; }
+      .period-btn { padding: 10px 10px !important; font-size: 0.95rem !important; }
+      .period-title { font-size: 1.2rem !important; }
+      .period-sub { font-size: 0.82rem !important; }
+      .save-badge { width: 100%; text-align: center; }
+      .btn-top-group { width: 100%; display: flex; gap: 8px; }
+      .btn-top-group .top-btn { flex: 1; }
+      .summary-amount { font-size: 2.4rem; }
+      .cal-header { font-size: 1.05rem; padding: 10px 0; }
+      .cal-header, .cal-grid { grid-template-columns: 0.75fr 1fr 1fr 1fr 1fr 1fr 0.75fr !important; gap: 8px !important; }
+      .cal-cell { min-height: 150px !important; padding: 10px 8px !important; cursor: pointer; transition: transform .08s, box-shadow .08s; }
+      .cal-cell:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(15, 23, 42, .12); }
+      .cell-top { flex-direction: row !important; justify-content: space-between; align-items: flex-start !important; }
+      .date-wrap { align-items: flex-start !important; }
+      .cell-date { font-size: 1.7rem !important; }
+      .cell-badge { font-size: 0.85rem !important; padding: 3px 8px !important; }
+      .cell-holiday-name { font-size: 0.75rem !important; text-align: left; }
+      .cell-hours { font-size: 1.6rem !important; margin: 8px 0; }
+      .cell-hours.off-text { font-size: 1.1rem !important; }
+      .cell-btn-group { gap: 6px; }
+      .cal-cell.weekend-cell .cell-btn-group { flex-direction: row; }
+      .adj-btn { font-size: 0.9rem !important; padding: 8px 0 !important; letter-spacing: 0; cursor: pointer; }
+      .memo-btn { font-size: 0.85rem; padding: 6px 0; margin-top: 6px; cursor: pointer; }
+      .month-divider { font-size: 1.05rem; padding: 9px 0; }
+      .memo-row { cursor: pointer; }
+    }
   </style>
 </head>
 <body>
@@ -373,6 +409,7 @@
     <div id="setupBox" style="display:none; background:#fff; border:2px solid #e2e8f0; border-radius:16px; padding:18px 14px; margin-bottom:12px;"></div>
     <div id="mainArea">
 
+    <div class="side">
     <div class="status-area">
       <span class="save-badge" id="saveBadge">불러오는 중… ⏳</span>
       <div class="btn-top-group">
@@ -398,6 +435,8 @@
       <button class="year-btn" onclick="toggleYear()">📊 올해 지급 누계 보기</button>
       <div id="yearPanel"></div>
     </div>
+    </div>
+    <div class="main-cal">
 
     <!-- 7열 헤더: 일 ~ 토 -->
     <div class="cal-header">
@@ -414,6 +453,7 @@
       <div style="grid-column: span 7; text-align:center; padding:40px; color:#64748b;">공휴일 및 급여 데이터 조회 중...</div>
     </div>
     <div id="memoList"></div>
+    </div>
     </div>
   </div>
 
